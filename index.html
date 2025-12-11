@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino Masonry Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            min-height: 100vh;
+            padding: 1%;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.2em;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1%;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1%;
+            margin-bottom: 1%;
+        }
+
+        .masonry-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            cursor: pointer;
+            border: 2px solid #8B4513;
+        }
+
+        .masonry-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .masonry-card h3 {
+            font-size: 0.9em;
+            color: #8B4513;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #D2691E;
+            padding-bottom: 3px;
+        }
+
+        .masonry-card p {
+            font-size: 0.75em;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 1%;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 95%;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #8B4513;
+        }
+
+        .modal h2 {
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .modal p, .modal ul {
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .modal ul {
+            padding-left: 20px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #fff;
+            margin: 10px 0 5px 0;
+            padding: 5px;
+            background: rgba(139, 69, 19, 0.7);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧱 Filipino Masonry Guide</h1>
+
+        <div class="section-title">Basic Materials</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('chb')">
+                <div class="icon">🧱</div>
+                <h3>CHB Blocks</h3>
+                <p>Concrete hollow blocks standard sizes</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('cement')">
+                <div class="icon">⚪</div>
+                <h3>Cement</h3>
+                <p>Portland cement types & usage</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('sand')">
+                <div class="icon">🏖️</div>
+                <h3>Sand</h3>
+                <p>Fine & coarse aggregates</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('rebar')">
+                <div class="icon">🔧</div>
+                <h3>Rebar</h3>
+                <p>Steel reinforcement bars</p>
+            </div>
+        </div>
+
+        <div class="section-title">Mix Ratios</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('mortar')">
+                <div class="icon">🥄</div>
+                <h3>Mortar Mix</h3>
+                <p>Class A, B, C ratios</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('concrete')">
+                <div class="icon">🪣</div>
+                <h3>Concrete Mix</h3>
+                <p>Standard Philippine ratios</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('grout')">
+                <div class="icon">💧</div>
+                <h3>Grout</h3>
+                <p>CHB filling mixture</p>
+            </div>
+        </div>
+
+        <div class="section-title">Construction Techniques</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('laying')">
+                <div class="icon">📐</div>
+                <h3>Block Laying</h3>
+                <p>Proper techniques</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('foundation')">
+                <div class="icon">⚓</div>
+                <h3>Foundation</h3>
+                <p>Footing guidelines</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('walls')">
+                <div class="icon">🏗️</div>
+                <h3>Wall Building</h3>
+                <p>Structural integrity</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('joints')">
+                <div class="icon">➕</div>
+                <h3>Joints</h3>
+                <p>Control & expansion</p>
+            </div>
+        </div>
+
+        <div class="section-title">Tools & Safety</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('tools')">
+                <div class="icon">🔨</div>
+                <h3>Tools</h3>
+                <p>Essential equipment</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('safety')">
+                <div class="icon">⚠️</div>
+                <h3>Safety</h3>
+                <p>PPE & precautions</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('cost')">
+                <div class="icon">💰</div>
+                <h3>Cost Guide</h3>
+                <p>Material estimates</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('tips')">
+                <div class="icon">💡</div>
+                <h3>Pro Tips</h3>
+                <p>Expert advice</p>
+            </div>
+        </div>
+
+        <div class="section-title">Plastering & Finishing</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('plastering')">
+                <div class="icon">🎨</div>
+                <h3>Plastering</h3>
+                <p>Wall finishing guide</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('skimcoat')">
+                <div class="icon">✨</div>
+                <h3>Skim Coat</h3>
+                <p>Smooth finishing</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('painting')">
+                <div class="icon">🖌️</div>
+                <h3>Painting Prep</h3>
+                <p>Surface preparation</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('waterproof')">
+                <div class="icon">💦</div>
+                <h3>Waterproofing</h3>
+                <p>Moisture protection</p>
+            </div>
+        </div>
+
+        <div class="section-title">Step-by-Step Projects</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('fence')">
+                <div class="icon">🚧</div>
+                <h3>Build Fence</h3>
+                <p>Complete fence guide</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('septic')">
+                <div class="icon">🚽</div>
+                <h3>Septic Tank</h3>
+                <p>Construction steps</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('columns')">
+                <div class="icon">🏛️</div>
+                <h3>Columns</h3>
+                <p>Load-bearing pillars</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('beams')">
+                <div class="icon">📏</div>
+                <h3>Tie Beams</h3>
+                <p>Horizontal supports</p>
+            </div>
+        </div>
+
+        <div class="section-title">Problem Solving</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('cracks')">
+                <div class="icon">⚡</div>
+                <h3>Fix Cracks</h3>
+                <p>Repair solutions</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('leaks')">
+                <div class="icon">💧</div>
+                <h3>Stop Leaks</h3>
+                <p>Water damage fixes</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('settling')">
+                <div class="icon">📉</div>
+                <h3>Settlement</h3>
+                <p>Foundation issues</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('retrofit')">
+                <div class="icon">🔧</div>
+                <h3>Retrofit</h3>
+                <p>Strengthening walls</p>
+            </div>
+        </div>
+
+        <div class="section-title">Advanced Techniques</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('arches')">
+                <div class="icon">🌉</div>
+                <h3>Arches</h3>
+                <p>Curved openings</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('veneers')">
+                <div class="icon">🧩</div>
+                <h3>Stone Veneer</h3>
+                <p>Decorative facing</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('hollow')">
+                <div class="icon">🪟</div>
+                <h3>Hollow Walls</h3>
+                <p>Cavity construction</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('earthquake')">
+                <div class="icon">🌍</div>
+                <h3>Earthquake</h3>
+                <p>Seismic design</p>
+            </div>
+        </div>
+
+        <div class="section-title">Specialized Structures</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('stairs')">
+                <div class="icon">🪜</div>
+                <h3>Stairs</h3>
+                <p>Step construction</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('retaining')">
+                <div class="icon">🏔️</div>
+                <h3>Retaining Wall</h3>
+                <p>Soil retention</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('watertank')">
+                <div class="icon">🚰</div>
+                <h3>Water Tank</h3>
+                <p>Storage construction</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('fireplace')">
+                <div class="icon">🔥</div>
+                <h3>Fireplace</h3>
+                <p>Built-in firebox</p>
+            </div>
+        </div>
+
+        <div class="section-title">Repair & Maintenance</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('efflorescence')">
+                <div class="icon">⚪</div>
+                <h3>Efflorescence</h3>
+                <p>White salt deposits</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('spalling')">
+                <div class="icon">💥</div>
+                <h3>Spalling</h3>
+                <p>Surface flaking</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('repointing')">
+                <div class="icon">🔄</div>
+                <h3>Repointing</h3>
+                <p>Mortar joint repair</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('cleaning')">
+                <div class="icon">🧹</div>
+                <h3>Cleaning</h3>
+                <p>Surface maintenance</p>
+            </div>
+        </div>
+
+        <div class="section-title">Material Selection</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('blockquality')">
+                <div class="icon">✅</div>
+                <h3>Block Quality</h3>
+                <p>Testing & standards</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('admixtures')">
+                <div class="icon">🧪</div>
+                <h3>Admixtures</h3>
+                <p>Concrete additives</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('bricks')">
+                <div class="icon">🧱</div>
+                <h3>Bricks vs CHB</h3>
+                <p>Material comparison</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('insulation')">
+                <div class="icon">🌡️</div>
+                <h3>Insulation</h3>
+                <p>Thermal control</p>
+            </div>
+        </div>
+
+        <div class="section-title">Special Applications</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('bbqgrill')">
+                <div class="icon">🍖</div>
+                <h3>BBQ Grill</h3>
+                <p>Outdoor cooking</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('planter')">
+                <div class="icon">🌿</div>
+                <h3>Planter Box</h3>
+                <p>Garden features</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('pergola')">
+                <div class="icon">⛱️</div>
+                <h3>Pergola Posts</h3>
+                <p>Support columns</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('mailbox')">
+                <div class="icon">📬</div>
+                <h3>Mailbox Post</h3>
+                <p>Entry features</p>
+            </div>
+        </div>
+
+        <div class="section-title">Weather & Climate</div>
+        <div class="masonry-grid">
+            <div class="masonry-card" onclick="showModal('rainyseason')">
+                <div class="icon">🌧️</div>
+                <h3>Rainy Season</h3>
+                <p>Monsoon building</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('hotweather')">
+                <div class="icon">☀️</div>
+                <h3>Hot Weather</h3>
+                <p>Summer construction</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('typhoon')">
+                <div class="icon">🌀</div>
+                <h3>Typhoon Prep</h3>
+                <p>Storm resistance</p>
+            </div>
+            <div class="masonry-card" onclick="showModal('flooding')">
+                <div class="icon">🌊</div>
+                <h3>Flood Areas</h3>
+                <p>Water resistance</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            chb: {
+                title: 'CHB (Concrete Hollow Blocks)',
+                body: `<p><strong>Standard Sizes in Philippines:</strong></p>
+                <ul>
+                    <li>4" x 8" x 16" - Most common for walls</li>
+                    <li>6" x 8" x 16" - Thicker walls, load-bearing</li>
+                    <li>8" x 8" x 16" - Heavy-duty structures</li>
+                </ul>
+                <p><strong>Quality Check:</strong></p>
+                <ul>
+                    <li>No visible cracks or chips</li>
+                    <li>Uniform color and texture</li>
+                    <li>Sharp edges and corners</li>
+                    <li>Dry and properly cured (28 days)</li>
+                </ul>
+                <p><strong>Coverage:</strong> 12.5 blocks per square meter (4" blocks)</p>`
+            },
+            cement: {
+                title: 'Cement',
+                body: `<p><strong>Types Available:</strong></p>
+                <ul>
+                    <li>Type I - General purpose (most common)</li>
+                    <li>Type II - Moderate sulfate resistance</li>
+                    <li>Type V - High sulfate resistance</li>
+                </ul>
+                <p><strong>Storage Tips:</strong></p>
+                <ul>
+                    <li>Keep dry and off the ground</li>
+                    <li>Use within 3 months</li>
+                    <li>Store in covered area</li>
+                    <li>Stack max 10 bags high</li>
+                </ul>
+                <p><strong>Standard bag:</strong> 40kg in Philippines</p>`
+            },
+            sand: {
+                title: 'Sand (Buhangin)',
+                body: `<p><strong>Types:</strong></p>
+                <ul>
+                    <li>Fine Sand - For plastering and finishing</li>
+                    <li>Coarse Sand - For concrete and masonry</li>
+                    <li>Washed Sand - Clean, minimal impurities</li>
+                </ul>
+                <p><strong>Quality Check:</strong></p>
+                <ul>
+                    <li>Free from clay and silt</li>
+                    <li>No organic materials</li>
+                    <li>Properly graded</li>
+                </ul>
+                <p><strong>Measurement:</strong> Usually sold by cubic meter or dump truck load</p>`
+            },
+            rebar: {
+                title: 'Steel Reinforcement (Bakal)',
+                body: `<p><strong>Common Sizes:</strong></p>
+                <ul>
+                    <li>10mm (RSB 10) - Light reinforcement</li>
+                    <li>12mm (RSB 12) - Standard walls</li>
+                    <li>16mm (RSB 16) - Columns, beams</li>
+                    <li>20mm (RSB 20) - Heavy structures</li>
+                </ul>
+                <p><strong>Placement:</strong></p>
+                <ul>
+                    <li>Vertical bars in CHB cells</li>
+                    <li>Horizontal bars at tie-beam level</li>
+                    <li>Proper spacing per engineer's design</li>
+                    <li>Adequate concrete cover</li>
+                </ul>`
+            },
+            mortar: {
+                title: 'Mortar Mix Ratios',
+                body: `<p><strong>Class A (Load-bearing):</strong></p>
+                <p>1 bag cement : 3 wheelbarrows sand</p>
+                
+                <p><strong>Class B (Standard walls):</strong></p>
+                <p>1 bag cement : 4 wheelbarrows sand</p>
+                
+                <p><strong>Class C (Non-load bearing):</strong></p>
+                <p>1 bag cement : 5-6 wheelbarrows sand</p>
+                
+                <p><strong>Mixing Tips:</strong></p>
+                <ul>
+                    <li>Mix dry ingredients first</li>
+                    <li>Add water gradually</li>
+                    <li>Consistency: hindi masyadong tagas, hindi matigas</li>
+                    <li>Use within 2 hours</li>
+                </ul>`
+            },
+            concrete: {
+                title: 'Concrete Mix Ratios',
+                body: `<p><strong>Class A (2500 psi):</strong></p>
+                <p>1 bag cement : 2 wheelbarrows sand : 3 wheelbarrows gravel</p>
+                
+                <p><strong>Class B (2000 psi):</strong></p>
+                <p>1 bag cement : 2.5 wheelbarrows sand : 3.5 wheelbarrows gravel</p>
+                
+                <p><strong>Class C (1500 psi):</strong></p>
+                <p>1 bag cement : 3 wheelbarrows sand : 4 wheelbarrows gravel</p>
+                
+                <p><strong>Water-Cement Ratio:</strong></p>
+                <ul>
+                    <li>Typically 0.5-0.6 (20-24 liters per bag)</li>
+                    <li>Less water = stronger concrete</li>
+                    <li>More workable = weaker strength</li>
+                </ul>`
+            },
+            grout: {
+                title: 'Grout Mix',
+                body: `<p><strong>Standard Grout:</strong></p>
+                <p>1 bag cement : 3 parts sand : 2 parts small gravel</p>
+                
+                <p><strong>Purpose:</strong></p>
+                <ul>
+                    <li>Fill CHB cells with rebar</li>
+                    <li>Strengthen wall structure</li>
+                    <li>Bond rebar to masonry</li>
+                </ul>
+                
+                <p><strong>Application:</strong></p>
+                <ul>
+                    <li>Pour in 4-foot lifts maximum</li>
+                    <li>Consolidate by rodding</li>
+                    <li>Fluid consistency needed</li>
+                    <li>Vibrate to remove air pockets</li>
+                </ul>`
+            },
+            laying: {
+                title: 'Block Laying Technique',
+                body: `<p><strong>Step-by-Step:</strong></p>
+                <ul>
+                    <li>1. Level foundation perfectly</li>
+                    <li>2. Establish corner blocks first</li>
+                    <li>3. String line between corners</li>
+                    <li>4. Butter block ends with mortar</li>
+                    <li>5. Place block and tap level</li>
+                    <li>6. Check plumb and level constantly</li>
+                    <li>7. Tool joints while wet</li>
+                </ul>
+                
+                <p><strong>Important:</strong></p>
+                <ul>
+                    <li>10mm mortar joint thickness</li>
+                    <li>Stagger joints (running bond)</li>
+                    <li>Clean excess mortar immediately</li>
+                    <li>Keep work area clean</li>
+                </ul>`
+            },
+            foundation: {
+                title: 'Foundation & Footing',
+                body: `<p><strong>Footing Size Guide:</strong></p>
+                <ul>
+                    <li>1-storey: 400mm x 200mm minimum</li>
+                    <li>2-storey: 600mm x 300mm minimum</li>
+                    <li>Always follow engineer's design</li>
+                </ul>
+                
+                <p><strong>Excavation:</strong></p>
+                <ul>
+                    <li>Dig to stable soil (usually 1-1.5m)</li>
+                    <li>Level bottom thoroughly</li>
+                    <li>Compact base soil</li>
+                    <li>4" gravel base layer</li>
+                </ul>
+                
+                <p><strong>Reinforcement:</strong></p>
+                <ul>
+                    <li>12mm-16mm rebar typical</li>
+                    <li>50mm bottom cover minimum</li>
+                    <li>Continuous ties to columns</li>
+                </ul>`
+            },
+            walls: {
+                title: 'Wall Building',
+                body: `<p><strong>Wall Height Limits:</strong></p>
+                <ul>
+                    <li>4" CHB: Max 2.4m without support</li>
+                    <li>6" CHB: Max 3.0m without support</li>
+                    <li>Use tie-beams at mid-height for taller walls</li>
+                </ul>
+                
+                <p><strong>Structural Requirements:</strong></p>
+                <ul>
+                    <li>Vertical rebar every 4 blocks</li>
+                    <li>Horizontal bond beam at top</li>
+                    <li>Tie-beam at door/window heads</li>
+                    <li>Column at corners and intersections</li>
+                </ul>
+                
+                <p><strong>Curing:</strong></p>
+                <ul>
+                    <li>Wet cure for 7 days minimum</li>
+                    <li>Cover with wet sacks or plastic</li>
+                    <li>Spray water 2-3 times daily</li>
+                </ul>`
+            },
+            joints: {
+                title: 'Joints in Masonry',
+                body: `<p><strong>Control Joints:</strong></p>
+                <ul>
+                    <li>Space 6-8 meters apart</li>
+                    <li>At corners and openings</li>
+                    <li>Prevents cracking from movement</li>
+                    <li>Fill with flexible sealant</li>
+                </ul>
+                
+                <p><strong>Mortar Joint Finish:</strong></p>
+                <ul>
+                    <li>Concave - Most common, weather-resistant</li>
+                    <li>Flush - Simple, good for plastering over</li>
+                    <li>Raked - Decorative, less weather-resistant</li>
+                </ul>
+                
+                <p><strong>Expansion Joints:</strong></p>
+                <ul>
+                    <li>Where walls meet columns</li>
+                    <li>Different materials junction</li>
+                    <li>Long continuous walls</li>
+                </ul>`
+            },
+            tools: {
+                title: 'Essential Tools',
+                body: `<p><strong>Basic Masonry Tools:</strong></p>
+                <ul>
+                    <li>Trowel (pang-plaster)</li>
+                    <li>Spirit level (lebel)</li>
+                    <li>Mason's line and pins</li>
+                    <li>Tape measure (metro)</li>
+                    <li>Square (eskwadra)</li>
+                    <li>Hammer and chisel (martilyo, pait)</li>
+                    <li>Wheelbarrow (kariton)</li>
+                    <li>Mixing hoe or shovel</li>
+                </ul>
+                
+                <p><strong>Power Tools:</strong></p>
+                <ul>
+                    <li>Concrete mixer (optional but helpful)</li>
+                    <li>Angle grinder for cutting blocks</li>
+                    <li>Drill for anchors</li>
+                </ul>`
+            },
+            safety: {
+                title: 'Safety Guidelines',
+                body: `<p><strong>Personal Protective Equipment:</strong></p>
+                <ul>
+                    <li>Hard hat (helmet)</li>
+                    <li>Safety boots with steel toe</li>
+                    <li>Work gloves</li>
+                    <li>Safety glasses</li>
+                    <li>Dust mask when cutting</li>
+                </ul>
+                
+                <p><strong>Site Safety:</strong></p>
+                <ul>
+                    <li>Keep work area clean and organized</li>
+                    <li>Secure scaffolding properly</li>
+                    <li>No working during heavy rain</li>
+                    <li>Proper lighting if working late</li>
+                    <li>First aid kit on site</li>
+                    <li>Fire extinguisher accessible</li>
+                </ul>
+                
+                <p><strong>Material Handling:</strong></p>
+                <ul>
+                    <li>Lift with legs, not back</li>
+                    <li>Get help for heavy items</li>
+                    <li>Stack materials safely</li>
+                </ul>`
+            },
+            cost: {
+                title: 'Cost Estimates (2024)',
+                body: `<p><strong>Materials (Approximate):</strong></p>
+                <ul>
+                    <li>CHB 4": ₱12-15 per piece</li>
+                    <li>CHB 6": ₱18-22 per piece</li>
+                    <li>Cement 40kg: ₱260-300 per bag</li>
+                    <li>Sand: ₱800-1200 per cubic meter</li>
+                    <li>Gravel: ₱900-1300 per cubic meter</li>
+                    <li>Rebar 10mm: ₱450-550 per length</li>
+                    <li>Rebar 12mm: ₱650-750 per length</li>
+                </ul>
+                
+                <p><strong>Labor (Typical rates):</strong></p>
+                <ul>
+                    <li>Mason: ₱600-800 per day</li>
+                    <li>Helper: ₱400-500 per day</li>
+                </ul>
+                
+                <p><em>Note: Prices vary by location and current market. Always get updated quotes from local suppliers.</em></p>`
+            },
+            tips: {
+                title: 'Professional Tips',
+                body: `<p><strong>Quality Work Secrets:</strong></p>
+                <ul>
+                    <li>Always use string line - straight walls are everything</li>
+                    <li>Check level every 2-3 courses</li>
+                    <li>Don't rush - quality over speed</li>
+                    <li>Mix only what you can use in 1-2 hours</li>
+                    <li>Clean tools immediately after use</li>
+                </ul>
+                
+                <p><strong>Common Mistakes to Avoid:</strong></p>
+                <ul>
+                    <li>Too much water in mix (weakens strength)</li>
+                    <li>Skipping foundation preparation</li>
+                    <li>Not wetting blocks before laying</li>
+                    <li>Inconsistent mortar joint thickness</li>
+                    <li>Poor curing (causes cracks)</li>
+                    <li>No rebar in walls</li>
+                </ul>
+                
+                <p><strong>Weather Considerations:</strong></p>
+                <ul>
+                    <li>Don't lay blocks in rain</li>
+                    <li>Avoid very hot days (mortar dries too fast)</li>
+                    <li>Protect fresh work from rain</li>
+                    <li>Best: cool, dry weather</li>
+                </ul>`
+            },
+            plastering: {
+                title: 'Plastering Guide',
+                body: `<p><strong>Plaster Mix Ratio:</strong></p>
+                <p>1 bag cement : 4-5 wheelbarrows fine sand</p>
+                
+                <p><strong>Step-by-Step Process:</strong></p>
+                <ul>
+                    <li>1. Clean wall surface, remove dust and loose particles</li>
+                    <li>2. Wet the wall thoroughly (spray water)</li>
+                    <li>3. Apply scratch coat (5-10mm thick)</li>
+                    <li>4. Score surface with trowel in crosshatch pattern</li>
+                    <li>5. Let scratch coat cure 24-48 hours</li>
+                    <li>6. Apply finish coat (10-15mm thick)</li>
+                    <li>7. Smooth with trowel in circular motion</li>
+                    <li>8. Cure for 7 days (wet daily)</li>
+                </ul>
+                
+                <p><strong>Thickness Guide:</strong></p>
+                <ul>
+                    <li>Interior walls: 12-15mm total</li>
+                    <li>Exterior walls: 18-20mm total</li>
+                    <li>Ceiling: 10-12mm total</li>
+                </ul>
+                
+                <p><strong>Pro Tips:</strong></p>
+                <ul>
+                    <li>Use plumb rule (hilo) for verticality</li>
+                    <li>Work in 1.5m x 1.5m sections</li>
+                    <li>Keep trowel wet for smooth finish</li>
+                    <li>Don't plaster in direct sunlight</li>
+                </ul>`
+            },
+            skimcoat: {
+                title: 'Skim Coat Application',
+                body: `<p><strong>What is Skim Coat:</strong></p>
+                <p>Very thin cement-based finishing layer (1-3mm) for ultra-smooth walls ready for painting.</p>
+                
+                <p><strong>Materials Needed:</strong></p>
+                <ul>
+                    <li>Skim coat powder (pre-mixed)</li>
+                    <li>Clean water</li>
+                    <li>Wide finishing trowel</li>
+                    <li>Mixing bucket and drill mixer</li>
+                    <li>Sandpaper (120-180 grit)</li>
+                </ul>
+                
+                <p><strong>Application Steps:</strong></p>
+                <ul>
+                    <li>1. Ensure base plaster is fully cured and dry</li>
+                    <li>2. Fill any holes or cracks first</li>
+                    <li>3. Apply primer/bonding agent (wait to dry)</li>
+                    <li>4. Mix skim coat to smooth consistency</li>
+                    <li>5. Apply first thin coat with trowel</li>
+                    <li>6. Let dry 4-6 hours, sand lightly</li>
+                    <li>7. Apply second coat perpendicular to first</li>
+                    <li>8. Final sanding when fully dry (24 hours)</li>
+                </ul>
+                
+                <p><strong>Common Brands in PH:</strong></p>
+                <ul>
+                    <li>Davies Flexibuild</li>
+                    <li>Boysen Permacoat</li>
+                    <li>Island Premium Skim Coat</li>
+                </ul>
+                
+                <p><strong>Coverage:</strong> 1 bag (20kg) = 15-20 sqm for 2 coats</p>`
+            },
+            painting: {
+                title: 'Painting Preparation',
+                body: `<p><strong>Surface Preparation Checklist:</strong></p>
+                <ul>
+                    <li>✓ Wall must be fully cured (28 days minimum)</li>
+                    <li>✓ Surface must be dry (no moisture)</li>
+                    <li>✓ Clean from dust, grease, and contaminants</li>
+                    <li>✓ All cracks and holes filled</li>
+                    <li>✓ Surface sanded smooth</li>
+                    <li>✓ Primer applied and dried</li>
+                </ul>
+                
+                <p><strong>Moisture Test:</strong></p>
+                <p>Tape a plastic sheet to wall overnight. If condensation appears underneath in the morning, wall is too wet for painting.</p>
+                
+                <p><strong>Primer Application:</strong></p>
+                <ul>
+                    <li>Essential for new masonry surfaces</li>
+                    <li>Seals porous surface</li>
+                    <li>Improves paint adhesion</li>
+                    <li>Reduces paint consumption</li>
+                    <li>Apply 1-2 coats, dry 4-6 hours between</li>
+                </ul>
+                
+                <p><strong>Best Conditions for Painting:</strong></p>
+                <ul>
+                    <li>Temperature: 15-30°C</li>
+                    <li>Humidity: below 85%</li>
+                    <li>No rain expected for 24 hours</li>
+                    <li>Avoid direct sunlight</li>
+                    <li>Good ventilation</li>
+                </ul>`
+            },
+            waterproof: {
+                title: 'Waterproofing Methods',
+                body: `<p><strong>Types of Waterproofing:</strong></p>
+                
+                <p><strong>1. Cementitious Waterproofing:</strong></p>
+                <ul>
+                    <li>Mixed with water and applied like plaster</li>
+                    <li>Best for: Water tanks, bathrooms, basements</li>
+                    <li>Brands: Sikafill, Fosroc, Plastimix</li>
+                    <li>Apply 2-3 coats (2mm thick total)</li>
+                </ul>
+                
+                <p><strong>2. Membrane Waterproofing:</strong></p>
+                <ul>
+                    <li>Liquid-applied, forms rubber-like layer</li>
+                    <li>Best for: Flat roofs, terraces</li>
+                    <li>More flexible than cementitious</li>
+                    <li>Apply with roller or brush</li>
+                </ul>
+                
+                <p><strong>3. Integral Waterproofing:</strong></p>
+                <ul>
+                    <li>Additive mixed into concrete/mortar</li>
+                    <li>Best for: New construction</li>
+                    <li>Waterproofs from within</li>
+                    <li>Follow manufacturer's dosage</li>
+                </ul>
+                
+                <p><strong>Critical Areas to Waterproof:</strong></p>
+                <ul>
+                    <li>Bathroom floors and walls (1m high)</li>
+                    <li>Balconies and terraces</li>
+                    <li>Below-grade walls (exterior)</li>
+                    <li>Water tank interiors</li>
+                    <li>Roof slabs before tiling</li>
+                    <li>Around windows and doors</li>
+                </ul>
+                
+                <p><strong>Application Tips:</strong></p>
+                <ul>
+                    <li>Surface must be clean and damp</li>
+                    <li>Fill all cracks first</li>
+                    <li>Round all corners (cove)</li>
+                    <li>Apply multiple thin coats</li>
+                    <li>Cure properly (wet for 3-7 days)</li>
+                </ul>`
+            },
+            fence: {
+                title: 'Build a Fence - Step by Step',
+                body: `<p><strong>Step 1: Planning & Measurement</strong></p>
+                <ul>
+                    <li>Measure total fence length</li>
+                    <li>Mark property lines accurately</li>
+                    <li>Plan gate locations</li>
+                    <li>Calculate materials needed</li>
+                    <li>Check local building codes</li>
+                </ul>
+                
+                <p><strong>Step 2: Foundation Posts</strong></p>
+                <ul>
+                    <li>Dig holes: 40cm x 40cm x 60cm deep</li>
+                    <li>Space posts 2-2.5 meters apart</li>
+                    <li>Place gravel base (10cm)</li>
+                    <li>Set corner posts first with bracing</li>
+                    <li>Pour concrete around posts</li>
+                    <li>Check plumb from all sides</li>
+                    <li>Let cure 3-5 days before continuing</li>
+                </ul>
+                
+                <p><strong>Step 3: String Lines</strong></p>
+                <ul>
+                    <li>Run string line between corner posts (top and bottom)</li>
+                    <li>Set intermediate posts to string lines</li>
+                    <li>Ensure all posts are perfectly aligned</li>
+                </ul>
+                
+                <p><strong>Step 4: Build Wall Between Posts</strong></p>
+                <ul>
+                    <li>Lay CHB blocks with mortar</li>
+                    <li>Standard height: 1.8-2.4 meters</li>
+                    <li>Use 4" or 6" blocks</li>
+                    <li>Place vertical rebar in cells</li>
+                    <li>Fill cells with grout every 3rd block</li>
+                    <li>Build gradually (4-5 courses per day max)</li>
+                </ul>
+                
+                <p><strong>Step 5: Top Cap/Beam</strong></p>
+                <ul>
+                    <li>Install horizontal rebar on top</li>
+                    <li>Pour concrete beam (15cm x wall thickness)</li>
+                    <li>Slope top slightly for water runoff</li>
+                    <li>Smooth finish or add cap tiles</li>
+                </ul>
+                
+                <p><strong>Step 6: Finishing</strong></p>
+                <ul>
+                    <li>Cure properly (wet for 7 days)</li>
+                    <li>Plaster both sides</li>
+                    <li>Paint or tile as desired</li>
+                    <li>Install gate last</li>
+                </ul>
+                
+                <p><strong>Material Estimate (10-meter fence, 2m high):</strong></p>
+                <ul>
+                    <li>CHB 4": 250 pieces</li>
+                    <li>Cement: 15-20 bags</li>
+                    <li>Sand: 1.5 cubic meters</li>
+                    <li>Gravel: 0.5 cubic meters</li>
+                    <li>Rebar 10mm: 8-10 lengths</li>
+                </ul>`
+            },
+            septic: {
+                title: 'Septic Tank Construction',
+                body: `<p><strong>Standard Sizes (for households):</strong></p>
+                <ul>
+                    <li>1-5 persons: 2.8 cubic meters (1.5m x 1.2m x 1.5m deep)</li>
+                    <li>6-10 persons: 3.6 cubic meters (1.8m x 1.2m x 1.6m deep)</li>
+                    <li>Two-chamber system recommended</li>
+                </ul>
+                
+                <p><strong>Step 1: Location Planning</strong></p>
+                <ul>
+                    <li>Minimum 5 meters from house</li>
+                    <li>Minimum 15 meters from water source</li>
+                    <li>Lower elevation than water source</li>
+                    <li>Accessible for desludging truck</li>
+                    <li>Check local health department requirements</li>
+                </ul>
+                
+                <p><strong>Step 2: Excavation</strong></p>
+                <ul>
+                    <li>Dig pit with extra 15cm all sides for working space</li>
+                    <li>Level bottom and compact</li>
+                    <li>Add 10cm gravel base</li>
+                    <li>Slope bottom 2-3cm toward outlet</li>
+                </ul>
+                
+                <p><strong>Step 3: Tank Construction</strong></p>
+                <ul>
+                    <li>Build 15cm thick CHB walls (6" blocks)</li>
+                    <li>Install vertical rebar (12mm) every 40cm</li>
+                    <li>Pour 10cm concrete base first</li>
+                    <li>Build dividing wall (2-chamber design)</li>
+                    <li>Leave openings for inlet, outlet, and inspection</li>
+                    <li>Plaster inside with 2cm waterproof cement</li>
+                </ul>
+                
+                <p><strong>Step 4: Piping Installation</strong></p>
+                <ul>
+                    <li>Inlet pipe: 4" PVC from house</li>
+                    <li>Place inlet 20cm below top</li>
+                    <li>Install sanitary tee (prevents scum exit)</li>
+                    <li>Outlet to absorption pit: 4" PVC</li>
+                    <li>Install filter at outlet</li>
+                </ul>
+                
+                <p><strong>Step 5: Top Slab & Cover</strong></p>
+                <ul>
+                    <li>Pour 10cm reinforced concrete slab</li>
+                    <li>Use 10mm rebar grid (15cm spacing)</li>
+                    <li>Leave 60cm x 60cm access opening</li>
+                    <li>Install removable concrete cover</li>
+                    <li>Extend vent pipe above roof level</li>
+                </ul>
+                
+                <p><strong>Step 6: Absorption Pit</strong></p>
+                <ul>
+                    <li>Dig pit 1.5m diameter x 2m deep</li>
+                    <li>3 meters away from septic tank</li>
+                    <li>Fill with gravel or rock</li>
+                    <li>Cover with geotextile then soil</li>
+                </ul>
+                
+                <p><strong>Water Test Before Use:</strong></p>
+                <ul>
+                    <li>Fill tank completely with water</li>
+                    <li>Check for leaks for 24 hours</li>
+                    <li>Fix any leaks before burying</li>
+                </ul>
+                
+                <p><strong>Maintenance:</strong></p>
+                <ul>
+                    <li>Desludge every 3-5 years</li>
+                    <li>Don't pour chemicals/oils</li>
+                    <li>Use bacteria treatment annually</li>
+                </ul>`
+            },
+            columns: {
+                title: 'Column Construction',
+                body: `<p><strong>Standard Column Sizes:</strong></p>
+                <ul>
+                    <li>1-storey: 20cm x 20cm minimum</li>
+                    <li>2-storey: 25cm x 25cm recommended</li>
+                    <li>Corner columns: Can be 30cm x 30cm</li>
+                    <li>Always follow engineer's structural plan</li>
+                </ul>
+                
+                <p><strong>Step 1: Column Layout</strong></p>
+                <ul>
+                    <li>Mark exact column positions</li>
+                    <li>Typical spacing: 3-4 meters</li>
+                    <li>Must align with footing dowels</li>
+                    <li>Check squareness with 3-4-5 method</li>
+                </ul>
+                
+                <p><strong>Step 2: Rebar Assembly</strong></p>
+                <ul>
+                    <li>Main bars: 4-6 pieces of 16mm (minimum)</li>
+                    <li>Ties: 10mm bars @ 15cm spacing</li>
+                    <li>Use wire to bind intersections</li>
+                    <li>Maintain 4cm concrete cover</li>
+                    <li>Overlap splices minimum 60cm</li>
+                    <li>Bend hooks at both ends (90° or 135°)</li>
+                </ul>
+                
+                <p><strong>Step 3: Formwork Installation</strong></p>
+                <ul>
+                    <li>Use marine plywood or good lumber</li>
+                    <li>Brace formwork securely</li>
+                    <li>Check plumb before pouring</li>
+                    <li>Oil forms for easy removal</li>
+                    <li>Seal gaps to prevent grout leaks</li>
+                </ul>
+                
+                <p><strong>Step 4: Concrete Pouring</strong></p>
+                <ul>
+                    <li>Use Class A concrete (1:2:3)</li>
+                    <li>Pour in 50cm lifts maximum</li>
+                    <li>Vibrate or rod each lift thoroughly</li>
+                    <li>Remove air bubbles by tapping forms</li>
+                    <li>Pour continuously - no cold joints</li>
+                    <li>Level top for tie-beam connection</li>
+                </ul>
+                
+                <p><strong>Step 5: Curing</strong></p>
+                <ul>
+                    <li>Remove forms after 3-7 days</li>
+                    <li>Wet cure for minimum 14 days</li>
+                    <li>Cover with wet sacks or plastic</li>
+                    <li>No load for 28 days (full strength)</li>
+                </ul>
+                
+                <p><strong>Column-Wall Connection:</strong></p>
+                <ul>
+                    <li>Leave dowels protruding from column</li>
+                    <li>Tooth column sides (rough surface)</li>
+                    <li>Or leave 5cm x 5cm keyway grooves</li>
+                    <li>Ensures strong wall attachment</li>
+                </ul>
+                
+                <p><strong>Common Mistakes:</strong></p>
+                <ul>
+                    <li>❌ Insufficient rebar coverage</li>
+                    <li>❌ Weak formwork bracing</li>
+                    <li>❌ Not removing air bubbles</li>
+                    <li>❌ Cold joints from delayed pouring</li>
+                    <li>❌ Poor curing causing cracks</li>
+                </ul>`
+            },
+            beams: {
+                title: 'Tie Beams Construction',
+                body: `<p><strong>Purpose of Tie Beams:</strong></p>
+                <ul>
+                    <li>Connect columns horizontally</li>
+                    <li>Distribute loads evenly</li>
+                    <li>Support walls above</li>
+                    <li>Act as lintel over openings</li>
+                    <li>Resist lateral forces (earthquakes)</li>
+                </ul>
+                
+                <p><strong>Standard Beam Sizes:</strong></p>
+                <ul>
+                    <li>Width: Same as wall thickness (10cm, 15cm, 20cm)</li>
+                    <li>Depth: Minimum 20cm (can be 25-30cm)</li>
+                    <li>Lintel beams: 15cm x 20cm minimum</li>
+                </ul>
+                
+                <p><strong>Step 1: Formwork Setup</strong></p>
+                <ul>
+                    <li>Install bottom form (marine ply/lumber)</li>
+                    <li>Support with props every 1 meter</li>
+                    <li>Check level carefully</li>
+                    <li>Install side forms aligned with wall</li>
+                    <li>Brace firmly - beam is heavy</li>
+                </ul>
+                
+                <p><strong>Step 2: Rebar Layout</strong></p>
+                <ul>
+                    <li>Bottom bars: 2-4 pcs 16mm (tension)</li>
+                    <li>Top bars: 2 pcs 12mm (compression)</li>
+                    <li>Stirrups: 10mm @ 15cm spacing</li>
+                    <li>Extra stirrups at ends and supports</li>
+                    <li>Maintain 2.5cm bottom cover</li>
+                    <li>Use spacers (plastic chairs)</li>
+                </ul>
+                
+                <p><strong>Step 3: Beam-Column Connection</strong></p>
+                <ul>
+                    <li>Main bars must anchor into columns</li>
+                    <li>Lap length minimum 60cm</li>
+                    <li>Bend bars 90° or use couplers</li>
+                    <li>Stirrups closely spaced near joints</li>
+                </ul>
+                
+                <p><strong>Step 4: Concrete Pouring</strong></p>
+                <ul>
+                    <li>Use Class A mix (1:2:3 ratio)</li>
+                    <li>Pour beam and column monolithically if possible</li>
+                    <li>Vibrate thoroughly to fill corners</li>
+                    <li>Strike off level with top of form</li>
+                    <li>Finish smooth for block laying</li>
+                </ul>
+                
+                <p><strong>Step 5: Curing & Stripping</strong></p>
+                <ul>
+                    <li>Keep wet for 7 days minimum</li>
+                    <li>Strip side forms after 3 days</li>
+                    <li>Keep bottom support for 14-21 days</li>
+                    <li>No heavy loads until 28 days</li>
+                </ul>
+                
+                <p><strong>Lintel Beams (over doors/windows):</strong></p>
+                <ul>
+                    <li>Extend 20cm beyond opening each side</li>
+                    <li>Minimum depth: 1/10 of span</li>
+                    <li>Main bars at bottom (in tension)</li>
+                    <li>Support during construction</li>
+                </ul>
+                
+                <p><strong>Ring Beam (top of walls):</strong></p>
+                <ul>
+                    <li>Runs continuously around perimeter</li>
+                    <li>Ties all columns together</li>
+                    <li>Critical for earthquake resistance</li>
+                    <li>Same construction as tie beams</li>
+                </ul>`
+            },
+            cracks: {
+                title: 'Fixing Cracks in Masonry',
+                body: `<p><strong>Types of Cracks:</strong></p>
+                
+                <p><strong>1. Hairline Cracks (less than 1mm):</strong></p>
+                <ul>
+                    <li>Cause: Shrinkage during curing</li>
+                    <li>Fix: Seal with flexible paint or elastomeric filler</li>
+                    <li>Usually not structural concern</li>
+                </ul>
+                
+                <p><strong>2. Fine Cracks (1-5mm):</strong></p>
+                <ul>
+                    <li>Cause: Settlement, thermal expansion</li>
+                    <li>Fix: Clean, fill with epoxy or polyurethane sealant</li>
+                    <li>Monitor for growth</li>
+                </ul>
+                
+                <p><strong>3. Wide Cracks (over 5mm):</strong></p>
+                <ul>
+                    <li>Cause: Structural movement, poor foundation</li>
+                    <li>Requires professional assessment</li>
+                    <li>May need underpinning or structural repair</li>
+                </ul>
+                
+                <p><strong>Repair Steps (for repairable cracks):</strong></p>
+                <ul>
+                    <li>1. Clean crack thoroughly with wire brush</li>
+                    <li>2. Blow out dust with air or brush</li>
+                    <li>3. Widen crack slightly with chisel (creates key)</li>
+                    <li>4. Wet crack interior with water</li>
+                    <li>5. Force repair mortar/epoxy deep into crack</li>
+                    <li>6. Overfill slightly then scrape flush</li>
+                    <li>7. Cure properly (keep damp 3-5 days)</li>
+                    <li>8. Monitor for reappearance</li>
+                </ul>
+                
+                <p><strong>Crack Repair Materials:</strong></p>
+                <ul>
+                    <li>Epoxy injection - Structural cracks</li>
+                    <li>Polyurethane foam - Water-leaking cracks</li>
+                    <li>Hydraulic cement - Active water leaks</li>
+                    <li>Flexible sealant - Non-structural, moving cracks</li>
+                    <li>Mortar mix - Wider non-structural cracks</li>
+                </ul>
+                
+                <p><strong>Warning Signs (Get Professional Help):</strong></p>
+                <ul>
+                    <li>⚠️ Cracks wider than 10mm</li>
+                    <li>⚠️ Diagonal stair-step cracks in walls</li>
+                    <li>⚠️ Horizontal cracks in foundation</li>
+                    <li>⚠️ Cracks that grow quickly</li>
+                    <li>⚠️ Cracks with wall displacement</li>
+                    <li>⚠️ Multiple cracks in same area</li>
+                    <li>⚠️ Cracks with water infiltration</li>
+                </ul>
+                
+                <p><strong>Prevention:</strong></p>
+                <ul>
+                    <li>Use control joints in long walls</li>
+                    <li>Proper foundation design and curing</li>
+                    <li>Adequate rebar reinforcement</li>
+                    <li>Good drainage around foundation</li>
+                    <li>Protect from extreme temperature changes</li>
+                </ul>`
+            },
+            leaks: {
+                title: 'Stop Water Leaks',
+                body: `<p><strong>Common Leak Sources:</strong></p>
+                
+                <p><strong>1. Roof/Ceiling Leaks:</strong></p>
+                <ul>
+                    <li>Find exact source (water travels far)</li>
+                    <li>Check roof waterproofing membrane</li>
+                    <li>Inspect flashing around penetrations</li>
+                    <li>Seal cracks in roof slab</li>
+                    <li>Fix damaged roof tiles</li>
+                    <li>Clear blocked gutters</li>
+                </ul>
+                
+                <p><strong>2. Wall Leaks:</strong></p>
+                <ul>
+                    <li>Cracks in exterior plaster</li>
+                    <li>Failed waterproofing</li>
+                    <li>Gaps around windows/doors</li>
+                    <li>Rising damp from ground</li>
+                    <li>Missing or damaged flashing</li>
+                </ul>
+                
+                <p><strong>3. Floor/Foundation Leaks:</strong></p>
+                <ul>
+                    <li>Hydrostatic pressure from groundwater</li>
+                    <li>Cracks in floor slab</li>
+                    <li>Failed bathroom waterproofing</li>
+                    <li>Pipe leaks under floor</li>
+                </ul>
+                
+                <p><strong>Quick Fix for Active Leaks:</strong></p>
+                <ul>
+                    <li>1. Hydraulic cement for water under pressure</li>
+                    <li>2. Mix to putty consistency</li>
+                    <li>3. Shape into cone/plug</li>
+                    <li>4. Hold firmly against leak for 3-5 minutes</li>
+                    <li>5. Material sets even underwater</li>
+                    <li>6. Follow with permanent waterproofing</li>
+                </ul>
+                
+                <p><strong>Permanent Waterproofing Solutions:</strong></p>
+                <ul>
+                    <li>Clean and prepare surface thoroughly</li>
+                    <li>Fill all cracks with epoxy or hydraulic cement</li>
+                    <li>Apply primer coat if required</li>
+                    <li>Apply waterproofing membrane (2-3 coats)</li>
+                    <li>Allow proper curing time between coats</li>
+                    <li>Protect finished waterproofing</li>
+                </ul>
+                
+                <p><strong>Bathroom Leak Repair:</strong></p>
+                <ul>
+                    <li>Remove tiles in affected area</li>
+                    <li>Chip away old waterproofing</li>
+                    <li>Clean substrate thoroughly</li>
+                    <li>Apply new waterproofing (cementitious)</li>
+                    <li>Extend up walls 30cm minimum</li>
+                    <li>Let cure 3-5 days before retiling</li>
+                </ul>
+                
+                <p><strong>Rising Damp Solutions:</strong></p>
+                <ul>
+                    <li>Improve exterior drainage</li>
+                    <li>Install or repair damp-proof course</li>
+                    <li>Apply waterproofing to exterior foundation</li>
+                    <li>Ventilate affected areas</li>
+                    <li>Consider sump pump if severe</li>
+                </ul>
+                
+                <p><strong>Prevention Tips:</strong></p>
+                <ul>
+                    <li>Grade soil away from foundation (slope down)</li>
+                    <li>Keep gutters and downspouts clean</li>
+                    <li>Direct downspouts away from house</li>
+                    <li>Seal cracks promptly</li>
+                    <li>Regular maintenance inspections</li>
+                    <li>Proper ventilation in wet areas</li>
+                </ul>`
+            },
+            settling: {
+                title: 'Foundation Settlement Issues',
+                body: `<p><strong>Signs of Settlement Problems:</strong></p>
+                <ul>
+                    <li>Cracks in walls (especially diagonal)</li>
+                    <li>Doors and windows stick or won't close</li>
+                    <li>Gaps between walls and ceiling/floor</li>
+                    <li>Uneven or sloping floors</li>
+                    <li>Cracks in concrete floor slab</li>
+                    <li>Separation at wall corners</li>
+                    <li>Tilting or leaning walls</li>
+                </ul>
+                
+                <p><strong>Common Causes:</strong></p>
+                <ul>
+                    <li>Poor soil compaction during construction</li>
+                    <li>Inadequate foundation depth</li>
+                    <li>Expansive clay soils (swell/shrink)</li>
+                    <li>Poor drainage causing soil erosion</li>
+                    <li>Tree roots near foundation</li>
+                    <li>Insufficient footing size for load</li>
+                    <li>Underground water flow</li>
+                </ul>
+                
+                <p><strong>When to Worry:</strong></p>
+                <p><strong>Normal Settlement:</strong> Minor cracks appearing in first 1-2 years, then stabilizing.</p>
+                <p><strong>Problem Settlement:</strong> Cracks getting wider, new cracks appearing, progressive damage.</p>
+                
+                <p><strong>Solutions (Require Professional):</strong></p>
+                
+                <p><strong>1. Underpinning:</strong></p>
+                <ul>
+                    <li>Extend foundation to deeper, stable soil</li>
+                    <li>Excavate sections under existing foundation</li>
+                    <li>Pour new concrete to greater depth</li>
+                    <li>Most expensive but permanent solution</li>
+                </ul>
+                
+                <p><strong>2. Slabjacking (Mudjacking):</strong></p>
+                <ul>
+                    <li>Pump grout under sunken slab</li>
+                    <li>Raises slab back to level</li>
+                    <li>Less expensive than underpinning</li>
+                    <li>Works for concrete slabs only</li>
+                </ul>
+                
+                <p><strong>3. Helical Piers/Piles:</strong></p>
+                <ul>
+                    <li>Screw steel piers deep into stable soil</li>
+                    <li>Transfer load past problem soil</li>
+                    <li>Can stabilize and sometimes lift structure</li>
+                    <li>Modern solution for many cases</li>
+                </ul>
+                
+                <p><strong>4. Soil Stabilization:</strong></p>
+                <ul>
+                    <li>Chemical or cement grouting</li>
+                    <li>Compaction grouting</li>
+                    <li>Improves load-bearing capacity</li>
+                </ul>
+                
+                <p><strong>Prevention Measures:</strong></p>
+                <ul>
+                    <li>Proper soil testing before construction</li>
+                    <li>Adequate foundation depth for soil type</li>
+                    <li>Proper compaction of fill soil</li>
+                    <li>Good drainage system around foundation</li>
+                    <li>Keep moisture content stable (avoid flooding/drying)</li>
+                    <li>Don't plant trees too close to house</li>
+                    <li>Maintain gutters and downspouts</li>
+                </ul>
+                
+                <p><strong>Important:</strong> Foundation issues require structural engineer assessment. Don't attempt DIY repairs on major settlement problems.</p>`
+            },
+            retrofit: {
+                title: 'Retrofitting & Strengthening',
+                body: `<p><strong>Why Retrofit Existing Masonry:</strong></p>
+                <ul>
+                    <li>Improve earthquake resistance</li>
+                    <li>Increase load capacity for renovation</li>
+                    <li>Repair structural damage</li>
+                    <li>Meet updated building codes</li>
+                    <li>Extend building life</li>
+                </ul>
+                
+                <p><strong>Method 1: Adding Steel Reinforcement</strong></p>
+                <ul>
+                    <li>Drill holes through wall vertically</li>
+                    <li>Insert rebar (12-16mm) through holes</li>
+                    <li>Grout holes completely</li>
+                    <li>Anchor bars to footing and roof beam</li>
+                    <li>Spacing: 60-80cm apart</li>
+                </ul>
+                
+                <p><strong>Method 2: Surface Reinforcement</strong></p>
+                <ul>
+                    <li>Apply wire mesh to wall surface</li>
+                    <li>Anchor mesh with pins or bolts</li>
+                    <li>Cover with cement plaster (ferrocement)</li>
+                    <li>Thickness: 25-40mm</li>
+                    <li>Both sides for maximum strength</li>
+                </ul>
+                
+                <p><strong>Method 3: Concrete Jacketing</strong></p>
+                <ul>
+                    <li>Build concrete overlay on wall</li>
+                    <li>Install rebar grid in new layer</li>
+                    <li>Connect to existing structure with dowels</li>
+                    <li>Increases wall thickness and strength</li>
+                    <li>Good for severely damaged walls</li>
+                </ul>
+                
+                <p><strong>Method 4: Adding Buttresses</strong></p>
+                <ul>
+                    <li>Build pilasters at intervals</li>
+                    <li>Provides lateral support</li>
+                    <li>Tooth into existing wall</li>
+                    <li>Extends from footing to roof</li>
+                </ul>
+                
+                <p><strong>Method 5: Fiber Reinforced Polymer (FRP)</strong></p>
+                <ul>
+                    <li>Modern high-tech solution</li>
+                    <li>Carbon or glass fiber sheets</li>
+                    <li>Epoxy bonded to wall surface</li>
+                    <li>Very strong but expensive</li>
+                    <li>Minimal thickness added</li>
+                </ul>
+                
+                <p><strong>Critical Retrofit Points:</strong></p>
+                <ul>
+                    <li>Wall-to-roof connections (add ring beam)</li>
+                    <li>Wall corners (add vertical bars)</li>
+                    <li>Around openings (strengthen with lintels)</li>
+                    <li>Foundation anchoring</li>
+                    <li>Connections between perpendicular walls</li>
+                </ul>
+                
+                <p><strong>Seismic Retrofit Priorities:</strong></p>
+                <ul>
+                    <li>1. Anchor walls to foundation</li>
+                    <li>2. Install continuous ring beam at top</li>
+                    <li>3. Strengthen corners and wall intersections</li>
+                    <li>4. Add vertical reinforcement</li>
+                    <li>5. Secure heavy items (water tanks, etc.)</li>
+                </ul>
+                
+                <p><strong>Important Considerations:</strong></p>
+                <ul>
+                    <li>Always consult structural engineer first</li>
+                    <li>Match new materials to existing</li>
+                    <li>Ensure proper bonding of new to old</li>
+                    <li>Work should not weaken existing structure</li>
+                    <li>Follow approved engineering drawings</li>
+                </ul>`
+            },
+            arches: {
+                title: 'Building Arches',
+                body: `<p><strong>Types of Masonry Arches:</strong></p>
+                <ul>
+                    <li>Semicircular (Roman) - Classic curved arch</li>
+                    <li>Segmental - Partial circle, less rise</li>
+                    <li>Jack arch - Flat or slightly curved</li>
+                    <li>Gothic (pointed) - Two curves meeting at point</li>
+                </ul>
+                
+                <p><strong>Step 1: Design & Planning</strong></p>
+                <ul>
+                    <li>Determine span width</li>
+                    <li>Calculate rise (height of curve)</li>
+                    <li>Rule of thumb: rise = 1/8 to 1/6 of span</li>
+                    <li>Draw full-size template on plywood</li>
+                </ul>
+                
+                <p><strong>Step 2: Build Formwork (Centering)</strong></p>
+                <ul>
+                    <li>Cut arch shape from 3/4" plywood</li>
+                    <li>Make two matching pieces</li>
+                    <li>Connect with cross-braces</li>
+                    <li>Face with thin plywood or hardboard</li>
+                    <li>Support firmly from below</li>
+                    <li>Must not deflect under load</li>
+                </ul>
+                
+                <p><strong>Step 3: Layout Voussoirs (Arch Blocks)</strong></p>
+                <ul>
+                    <li>Mark block positions on form</li>
+                    <li>All joints must point to center of arc</li>
+                    <li>Keystone at top center</li>
+                    <li>Equal number of blocks each side</li>
+                    <li>Odd number total (keystone in middle)</li>
+                </ul>
+                
+                <p><strong>Step 4: Cutting Blocks</strong></p>
+                <ul>
+                    <li>Mark cut lines on CHB or bricks</li>
+                    <li>Use angle grinder with masonry blade</li>
+                    <li>Taper blocks to fit arch curve</li>
+                    <li>Test fit before mortar</li>
+                </ul>
+                
+                <p><strong>Step 5: Laying the Arch</strong></p>
+                <ul>
+                    <li>Start from both ends (springer blocks)</li>
+                    <li>Work toward center simultaneously</li>
+                    <li>Use strong mortar (Class A: 1:3)</li>
+                    <li>Keep joints thin and consistent</li>
+                    <li>Place keystone last (locks arch)</li>
+                    <li>Tap gently to seat firmly</li>
+                </ul>
+                
+                <p><strong>Step 6: Curing & Form Removal</strong></p>
+                <ul>
+                    <li>Let mortar cure minimum 7 days</li>
+                    <li>14 days for wide spans</li>
+                    <li>Remove support gradually</li>
+                    <li>Check for any movement</li>
+                </ul>
+                
+                <p><strong>Structural Considerations:</strong></p>
+                <ul>
+                    <li>Arch creates outward thrust at base</li>
+                    <li>Needs strong abutments (side supports)</li>
+                    <li>Or use tie-rod across span</li>
+                    <li>Wall above arch helps with stability</li>
+                </ul>
+                
+                <p><strong>Decorative Arches:</strong></p>
+                <ul>
+                    <li>Can use brick face over concrete lintel</li>
+                    <li>Not structural but aesthetic</li>
+                    <li>Easier construction</li>
+                    <li>Still requires proper support</li>
+                </ul>
+                
+                <p><strong>Common Mistakes:</strong></p>
+                <ul>
+                    <li>❌ Removing forms too early</li>
+                    <li>❌ Inadequate abutment support</li>
+                    <li>❌ Joints not radiating from center</li>
+                    <li>❌ Weak formwork deflecting</li>
+                </ul>`
+            },
+            veneers: {
+                title: 'Stone & Brick Veneer',
+                body: `<p><strong>What is Veneer:</strong></p>
+                <p>Thin decorative facing applied to structural wall - not load-bearing, purely aesthetic.</p>
+                
+                <p><strong>Types of Veneer:</strong></p>
+                <ul>
+                    <li>Natural stone (marble, granite, slate)</li>
+                    <li>Manufactured stone</li>
+                    <li>Thin brick</li>
+                    <li>Cultured stone</li>
+                </ul>
+                
+                <p><strong>Step 1: Substrate Preparation</strong></p>
+                <ul>
+                    <li>Base wall must be sound and level</li>
+                    <li>Clean surface thoroughly</li>
+                    <li>For smooth surfaces: apply scratch coat</li>
+                    <li>Or attach metal lath/mesh</li>
+                    <li>Provides mechanical grip</li>
+                </ul>
+                
+                <p><strong>Step 2: Planning Layout</strong></p>
+                <ul>
+                    <li>Dry-lay stones first (no mortar)</li>
+                    <li>Plan pattern and cuts</li>
+                    <li>Start from bottom</li>
+                    <li>Work from corners outward</li>
+                    <li>Mix sizes and colors for natural look</li>
+                </ul>
+                
+                <p><strong>Step 3: Mortar & Adhesive</strong></p>
+                <ul>
+                    <li>Use Type S mortar or tile adhesive</li>
+                    <li>For heavy stones: mechanical anchors needed</li>
+                    <li>Apply mortar to back of stone</li>
+                    <li>Butter edges if grouted joints</li>
+                    <li>Press firmly and twist slightly</li>
+                </ul>
+                
+                <p><strong>Step 4: Installation Method</strong></p>
+                <ul>
+                    <li>Thinset method: stones up to 40kg</li>
+                    <li>Thickset method: heavier stones</li>
+                    <li>Full mortar bed behind stone</li>
+                    <li>No voids or air gaps</li>
+                    <li>Support heavy pieces until set</li>
+                </ul>
+                
+                <p><strong>Step 5: Grouting (if applicable)</strong></p>
+                <ul>
+                    <li>Use grout bag or plastic bag with corner cut</li>
+                    <li>Fill joints to desired depth</li>
+                    <li>Tool joints for appearance</li>
+                    <li>Clean stone faces immediately</li>
+                    <li>Some designs: dry-stacked (no grout visible)</li>
+                </ul>
+                
+                <p><strong>Step 6: Sealing</strong></p>
+                <ul>
+                    <li>Let cure completely (7-14 days)</li>
+                    <li>Apply penetrating sealer</li>
+                    <li>Protects from water and stains</li>
+                    <li>Especially important for porous stones</li>
+                    <li>Reapply every 2-3 years</li>
+                </ul>
+                
+                <p><strong>Special Considerations:</strong></p>
+                <ul>
+                    <li>Exterior veneer: must have weep holes for drainage</li>
+                    <li>Leave air gap behind veneer</li>
+                    <li>Install flashing at base and tops</li>
+                    <li>Prevent water trapped behind veneer</li>
+                </ul>
+                
+                <p><strong>Popular Applications in PH:</strong></p>
+                <ul>
+                    <li>Façade accent walls</li>
+                    <li>Fence exteriors</li>
+                    <li>Garden walls</li>
+                    <li>Interior feature walls</li>
+                    <li>Fireplaces and columns</li>
+                </ul>`
+            },
+            hollow: {
+                title: 'Hollow/Cavity Walls',
+                body: `<p><strong>What is a Cavity Wall:</strong></p>
+                <p>Two separate walls (leaves) with air gap between, tied together with metal ties or rebar.</p>
+                
+                <p><strong>Advantages:</strong></p>
+                <ul>
+                    <li>Better thermal insulation (cooler indoors)</li>
+                    <li>Superior water resistance</li>
+                    <li>Reduced sound transmission</li>
+                    <li>Prevents moisture transfer</li>
+                    <li>Can route utilities in cavity</li>
+                </ul>
+                
+                <p><strong>Standard Cavity Wall Design:</strong></p>
+                <ul>
+                    <li>Outer leaf: 4" CHB (10cm)</li>
+                    <li>Air gap: 5-10cm (2-4 inches)</li>
+                    <li>Inner leaf: 4" CHB (10cm)</li>
+                    <li>Total thickness: 25-30cm</li>
+                </ul>
+                
+                <p><strong>Construction Steps:</strong></p>
+                
+                <p><strong>Step 1: Foundation</strong></p>
+                <ul>
+                    <li>Wider footing to support both leaves</li>
+                    <li>Minimum: 30cm wide x 20cm deep</li>
+                    <li>Damp-proof course on top of footing</li>
+                </ul>
+                
+                <p><strong>Step 2: Building First Leaf</strong></p>
+                <ul>
+                    <li>Build outer leaf 4-5 courses high</li>
+                    <li>Keep cavity side clean (no mortar droppings)</li>
+                    <li>Leave weep holes at base (every 1m)</li>
+                </ul>
+                
+                <p><strong>Step 3: Wall Ties Installation</strong></p>
+                <ul>
+                    <li>Place wall ties every 60cm horizontally</li>
+                    <li>Every 40cm vertically</li>
+                    <li>Bent metal strips or purpose-made ties</li>
+                    <li>Slope ties toward outer leaf (drainage)</li>
+                    <li>Keep mortar off ties</li>
+                </ul>
+                
+                <p><strong>Step 4: Building Inner Leaf</strong></p>
+                <ul>
+                    <li>Build inner leaf matching outer</li>
+                    <li>Both leaves rise together</li>
+                    <li>Maintain consistent cavity width</li>
+                    <li>Use cavity batten to catch mortar droppings</li>
+                </ul>
+                
+                <p><strong>Step 5: Cavity Cleaning</strong></p>
+                <ul>
+                    <li>Pull up cavity batten regularly</li>
+                    <li>Remove mortar droppings</li>
+                    <li>Clean cavity prevents moisture bridges</li>
+                </ul>
+                
+                <p><strong>Step 6: Top Closure</strong></p>
+                <ul>
+                    <li>Install cavity tray at top</li>
+                    <li>Prevents water entering from above</li>
+                    <li>Weep holes above windows/doors</li>
+                    <li>Pour ring beam over both leaves</li>
+                </ul>
+                
+                <p><strong>Around Openings:</strong></p>
+                <ul>
+                    <li>Close cavity at window/door sides</li>
+                    <li>Install vertical damp-proof course</li>
+                    <li>Cavity tray above openings with weep holes</li>
+                    <li>Lintel spans both leaves or separate lintels</li>
+                </ul>
+                
+                <p><strong>Insulation Option:</strong></p>
+                <ul>
+                    <li>Can fill cavity partially with insulation</li>
+                    <li>Rigid foam boards</li>
+                    <li>Leave small air gap still</li>
+                    <li>Improves thermal performance further</li>
+                </ul>
+                
+                <p><strong>Critical Points:</strong></p>
+                <ul>
+                    <li>Keep cavity clean - no mortar bridges</li>
+                    <li>Proper weep holes for drainage</li>
+                    <li>Adequate wall ties for structural integrity</li>
+                    <li>Water-resistant outer leaf finish</li>
+                </ul>`
+            },
+            earthquake: {
+                title: 'Earthquake-Resistant Design',
+                body: `<p><strong>Why Philippines Needs Seismic Design:</strong></p>
+                <p>Located in Pacific Ring of Fire, frequent earthquakes make seismic design essential for safety.</p>
+                
+                <p><strong>Basic Principles:</strong></p>
+                <ul>
+                    <li>Structural integrity and continuity</li>
+                    <li>Symmetry in design (avoid irregular shapes)</li>
+                    <li>Redundancy (multiple load paths)</li>
+                    <li>Ductility (ability to deform without collapse)</li>
+                    <li>Proper connections between elements</li>
+                </ul>
+                
+                <p><strong>Essential Seismic Elements:</strong></p>
+                
+                <p><strong>1. Continuous Ring Beam:</strong></p>
+                <ul>
+                    <li>Reinforced concrete beam around perimeter</li>
+                    <li>Minimum: 15cm x 20cm with 4-12mm bars</li>
+                    <li>Ties all walls and columns together</li>
+                    <li>At every floor level and roof</li>
+                    <li>Must be monolithic (continuous)</li>
+                </ul>
+                
+                <p><strong>2. Vertical Reinforcement:</strong></p>
+                <ul>
+                    <li>Rebar in CHB cells at 60cm spacing max</li>
+                    <li>Minimum 12mm diameter</li>
+                    <li>Anchored in footing and ring beam</li>
+                    <li>Continuous from bottom to top</li>
+                    <li>Extra bars at corners and openings</li>
+                </ul>
+                
+                <p><strong>3. Confined Masonry:</strong></p>
+                <ul>
+                    <li>Columns at corners and 4m intervals</li>
+                    <li>Horizontal tie-beams at mid-height</li>
+                    <li>Wall panels confined on all sides</li>
+                    <li>Prevents brittle failure</li>
+                    <li>Most important for multi-story</li>
+                </ul>
+                
+                <p><strong>4. Proper Foundations:</strong></p>
+                <ul>
+                    <li>All footings tied together</li>
+                    <li>Continuous footing or tie-beams</li>
+                    <li>Prevents differential movement</li>
+                    <li>Deep enough for soil conditions</li>
+                </ul>
+                
+                <p><strong>Reinforcement at Critical Areas:</strong></p>
+                
+                <p><strong>Corners:</strong></p>
+                <ul>
+                    <li>Minimum 2-16mm vertical bars</li>
+                    <li>Extra stirrups/ties</li>
+                    <li>Columns at all corners</li>
+                </ul>
+                
+                <p><strong>Wall Intersections:</strong></p>
+                <ul>
+                    <li>Properly toothed or doweled connection</li>
+                    <li>Columns at T-junctions</li>
+                    <li>Continuous reinforcement through joint</li>
+                </ul>
+                
+                <p><strong>Around Openings:</strong></p>
+                <ul>
+                    <li>Lintel beams above all openings</li>
+                    <li>Extra vertical bars beside openings</li>
+                    <li>Diagonal bars at corners of large openings</li>
+                </ul>
+                
+                <p><strong>Design Guidelines (Philippines):</strong></p>
+                <ul>
+                    <li>Follow National Structural Code (NSCP)</li>
+                    <li>Hire licensed structural engineer</li>
+                    <li>Get proper building permits</li>
+                    <li>Required inspections during construction</li>
+                </ul>
+                
+                <p><strong>Wall Height Limits:</strong></p>
+                <ul>
+                    <li>Unreinforced: Max 2.4m</li>
+                    <li>Reinforced: Up to 3.0m between supports</li>
+                    <li>Higher walls need intermediate tie-beams</li>
+                </ul>
+                
+                <p><strong>Quality Control Critical Points:</strong></p>
+                <ul>
+                    <li>Use correct rebar size and grade</li>
+                    <li>Proper concrete strength (min 3000 psi)</li>
+                    <li>Adequate rebar lap lengths (60cm min)</li>
+                    <li>Full grouting of rebar cells</li>
+                    <li>Good quality mortar and blocks</li>
+                    <li>Proper curing procedures</li>
+                </ul>
+                
+                <p><strong>Non-Structural Elements:</strong></p>
+                <ul>
+                    <li>Secure heavy items (cabinets, appliances)</li>
+                    <li>Proper anchorage for water tanks</li>
+                    <li>Flexible connections for utilities</li>
+                    <li>Safe placement of heavy objects</li>
+                </ul>
+                
+                <p><strong>Remember:</strong> Proper seismic design costs only 5-10% more during construction but saves lives and property during earthquakes. Never skip structural requirements!</p>`
+            },
+            stairs: {
+                title: 'Concrete Stairs Construction',
+                body: `<p><strong>Step Design Basics:</strong></p>
+                <ul>
+                    <li>Riser height: 15-18cm (comfortable climb)</li>
+                    <li>Tread depth: 25-30cm (foot space)</li>
+                    <li>Formula: 2R + T = 60-65cm (comfortable pace)</li>
+                    <li>All risers must be equal height</li>
+                    <li>All treads must be equal depth</li>
+                </ul>
+                
+                <p><strong>Stair Width:</strong></p>
+                <ul>
+                    <li>Minimum: 90cm for single passage</li>
+                    <li>Comfortable: 120cm</li>
+                    <li>Two-way traffic: 150cm minimum</li>
+                </ul>
+                
+                <p><strong>Step 1: Calculate & Layout</strong></p>
+                <ul>
+                    <li>Measure total rise (floor to floor height)</li>
+                    <li>Divide by ideal riser (17cm) = number of steps</li>
+                    <li>Calculate total run (treads x depth)</li>
+                    <li>Mark on wall or support</li>
+                    <li>Create full-scale drawing</li>
+                </ul>
+                
+                <p><strong>Step 2: Build Support Structure</strong></p>
+                <ul>
+                    <li>Stringer walls on both sides (CHB)</li>
+                    <li>Or pour concrete side beams</li>
+                    <li>Must support full slab thickness</li>
+                    <li>Bottom landing on firm base</li>
+                </ul>
+                
+                <p><strong>Step 3: Formwork Construction</strong></p>
+                <ul>
+                    <li>Build riser forms from plywood</li>
+                    <li>Each riser is vertical board</li>
+                    <li>Support from underneath with bracing</li>
+                    <li>Check each riser is plumb and correct height</li>
+                    <li>Seal gaps to prevent grout loss</li>
+                    <li>Oil forms for easy removal</li>
+                </ul>
+                
+                <p><strong>Step 4: Reinforcement Placement</strong></p>
+                <ul>
+                    <li>Main bars: 12mm @ 15cm spacing (lengthwise)</li>
+                    <li>Distribution bars: 10mm @ 20cm (across width)</li>
+                    <li>Bend bars to follow stair profile</li>
+                    <li>Minimum 4cm concrete cover bottom</li>
+                    <li>Extra bars at nosing (step edge)</li>
+                    <li>Anchor into top and bottom landings</li>
+                </ul>
+                
+                <p><strong>Step 5: Concrete Pouring</strong></p>
+                <ul>
+                    <li>Start from bottom, work upward</li>
+                    <li>Use Class A concrete (1:2:3)</li>
+                    <li>Fill and compact each step</li>
+                    <li>Vibrate thoroughly, no voids</li>
+                    <li>Strike off each tread level</li>
+                    <li>Finish tread surface smooth or textured</li>
+                    <li>Round or chamfer step nosings</li>
+                </ul>
+                
+                <p><strong>Step 6: Curing</strong></p>
+                <ul>
+                    <li>Keep wet for 7-14 days</li>
+                    <li>Cover with wet sacks or plastic</li>
+                    <li>No traffic for 7 days</li>
+                    <li>Remove forms after 7 days carefully</li>
+                </ul>
+                
+                <p><strong>Finishing Options:</strong></p>
+                <ul>
+                    <li>Tiles - Most common in Philippines</li>
+                    <li>Granite or marble - Luxury finish</li>
+                    <li>Non-slip finish - Safety (outdoor)</li>
+                    <li>Paint or epoxy - Simple finish</li>
+                </ul>
+                
+                <p><strong>Handrail Requirements:</strong></p>
+                <ul>
+                    <li>Required for stairs over 3 risers</li>
+                    <li>Height: 85-95cm from nosing</li>
+                    <li>Must support 90kg horizontal force</li>
+                    <li>Embed posts firmly in concrete</li>
+                </ul>
+                
+                <p><strong>Common Mistakes:</strong></p>
+                <ul>
+                    <li>❌ Inconsistent riser heights (tripping hazard)</li>
+                    <li>❌ Inadequate formwork support (sagging)</li>
+                    <li>❌ Poor compaction (weak steps)</li>
+                    <li>❌ No anti-slip finish outdoor</li>
+                </ul>`
+            },
+            retaining: {
+                title: 'Retaining Wall Construction',
+                body: `<p><strong>Purpose:</strong></p>
+                <p>Hold back soil on sloped property, prevent erosion, create level areas.</p>
+                
+                <p><strong>Height Guidelines:</strong></p>
+                <ul>
+                    <li>Up to 1m: Simple gravity wall (no engineer needed)</li>
+                    <li>1-2m: Reinforced wall (recommend engineer)</li>
+                    <li>Over 2m: Engineer required by code</li>
+                </ul>
+                
+                <p><strong>Types of Retaining Walls:</strong></p>
+                
+                <p><strong>1. Gravity Wall (up to 1m):</strong></p>
+                <ul>
+                    <li>Thick masonry wall, relies on weight</li>
+                    <li>Base width = 1/2 to 2/3 of height</li>
+                    <li>Simple but uses more materials</li>
+                </ul>
+                
+                <p><strong>2. Cantilever Wall (1-3m):</strong></p>
+                <ul>
+                    <li>L-shaped reinforced concrete</li>
+                    <li>Vertical stem + horizontal base slab</li>
+                    <li>Soil weight on base helps stability</li>
+                    <li>Most economical for medium heights</li>
+                </ul>
+                
+                <p><strong>3. Reinforced CHB Wall (up to 2m):</strong></p>
+                <ul>
+                    <li>CHB with vertical rebar every 40-60cm</li>
+                    <li>Cells filled with grout</li>
+                    <li>Tie-beams at top and mid-height</li>
+                    <li>Good for residential use</li>
+                </ul>
+                
+                <p><strong>Critical Design Elements:</strong></p>
+                
+                <p><strong>Foundation:</strong></p>
+                <ul>
+                    <li>Excavate to stable soil (1m+ deep)</li>
+                    <li>Width minimum = wall height</li>
+                    <li>Thickness 20-30cm reinforced concrete</li>
+                    <li>Extend 30cm in front of wall face</li>
+                    <li>Extend behind wall under backfill</li>
+                </ul>
+                
+                <p><strong>Drainage (CRITICAL!):</strong></p>
+                <ul>
+                    <li>Weep holes every 2m (4" PVC pipe)</li>
+                    <li>Place 15cm above ground level</li>
+                    <li>Slope slightly outward</li>
+                    <li>Screen to prevent clogging</li>
+                    <li>Gravel drainage layer behind wall (30cm wide)</li>
+                    <li>Perforated drain pipe at base</li>
+                    <li>Waterproof membrane on soil side</li>
+                </ul>
+                
+                <p><strong>Step-by-Step (2m Reinforced CHB Wall):</strong></p>
+                
+                <p><strong>1. Foundation Prep:</strong></p>
+                <ul>
+                    <li>Excavate 1.2m deep, 1m wide</li>
+                    <li>10cm gravel base, compacted</li>
+                    <li>Pour 20cm reinforced concrete footing</li>
+                    <li>Leave vertical dowels for wall rebar</li>
+                    <li>Cure 7 days before continuing</li>
+                </ul>
+                
+                <p><strong>2. Wall Construction:</strong></p>
+                <ul>
+                    <li>Use 6" CHB for strength</li>
+                    <li>Install 16mm vertical rebar every 60cm</li>
+                    <li>Build to half height, install tie-beam</li>
+                    <li>Continue to full height</li>
+                    <li>Pour ring beam at top</li>
+                    <li>Fill all rebar cells with grout</li>
+                </ul>
+                
+                <p><strong>3. Waterproofing:</strong></p>
+                <ul>
+                    <li>Apply waterproofing to back side</li>
+                    <li>2-3 coats cementitious or membrane</li>
+                    <li>Cover full height of wall</li>
+                </ul>
+                
+                <p><strong>4. Drainage Installation:</strong></p>
+                <ul>
+                    <li>Place gravel layer against wall</li>
+                    <li>Install perforated drain at base</li>
+                    <li>Cover gravel with filter fabric</li>
+                    <li>Install weep holes through wall</li>
+                </ul>
+                
+                <p><strong>5. Backfilling:</strong></p>
+                <ul>
+                    <li>Wait minimum 14 days after construction</li>
+                    <li>Use free-draining material</li>
+                    <li>Backfill in 30cm layers</li>
+                    <li>Compact each layer lightly</li>
+                    <li>Slope top away from wall</li>
+                </ul>
+                
+                <p><strong>Batter (Lean Back):</strong></p>
+                <ul>
+                    <li>Wall should lean slightly into soil</li>
+                    <li>Typical: 1cm per 30cm height</li>
+                    <li>Improves stability significantly</li>
+                </ul>
+                
+                <p><strong>Warning Signs of Failure:</strong></p>
+                <ul>
+                    <li>⚠️ Wall leaning forward</li>
+                    <li>⚠️ Cracks (especially horizontal)</li>
+                    <li>⚠️ Bulging at mid-height</li>
+                    <li>⚠️ Settlement or sinking</li>
+                    <li>⚠️ Water seeping continuously</li>
+                </ul>
+                
+                <p><strong>Never:</strong></p>
+                <ul>
+                    <li>❌ Build without proper drainage</li>
+                    <li>❌ Backfill immediately after building</li>
+                    <li>❌ Use clay for backfill (retains water)</li>
+                    <li>❌ Exceed safe heights without engineer</li>
+                </ul>`
+            },
+            watertank: {
+                title: 'Water Tank Construction',
+                body: `<p><strong>Tank Sizing:</strong></p>
+                <ul>
+                    <li>Typical household: 500-1000 liters</li>
+                    <li>Calculate: 150 liters per person per day</li>
+                    <li>Storage for 2-3 days recommended</li>
+                    <li>Example: Family of 4 = 2,400L = 2.4 cubic meters</li>
+                </ul>
+                
+                <p><strong>Location Considerations:</strong></p>
+                <ul>
+                    <li>Ground tank: near water source</li>
+                    <li>Elevated tank: above highest fixture</li>
+                    <li>Minimum 6m elevation for good pressure</li>
+                    <li>Check structural support for elevated</li>
+                    <li>Accessible for cleaning</li>
+                </ul>
+                
+                <p><strong>Common Tank Sizes (Internal):</strong></p>
+                <ul>
+                    <li>1000L: 1m x 1m x 1m</li>
+                    <li>2000L: 1.5m x 1m x 1.3m</li>
+                    <li>3000L: 1.5m x 1.5m x 1.3m</li>
+                </ul>
+                
+                <p><strong>Step 1: Foundation (Ground Tank)</strong></p>
+                <ul>
+                    <li>Excavate 30cm below tank bottom</li>
+                    <li>10cm gravel base, compacted</li>
+                    <li>Pour 10cm reinforced concrete slab</li>
+                    <li>Extend 10cm beyond tank walls</li>
+                    <li>Slope toward drain hole (if any)</li>
+                    <li>Let cure 7 days</li>
+                </ul>
+                
+                <p><strong>Step 2: Wall Construction</strong></p>
+                <ul>
+                    <li>Use 6" CHB for walls</li>
+                    <li>Install 12mm vertical rebar every 40cm</li>
+                    <li>Horizontal rebar mid-height</li>
+                    <li>Build all walls to full height</li>
+                    <li>Leave openings for pipes</li>
+                    <li>Install overflow pipe near top</li>
+                </ul>
+                
+                <p><strong>Step 3: Waterproofing (CRITICAL!)</strong></p>
+                <ul>
+                    <li>Apply to all interior surfaces</li>
+                    <li>Use cementitious waterproofing</li>
+                    <li>2-3 coats minimum thickness 2mm</li>
+                    <li>Round all corners (cove shape)</li>
+                    <li>Extend up walls to top</li>
+                    <li>Let cure 3-5 days per manufacturer</li>
+                </ul>
+                
+                <p><strong>Step 4: Plaster Finish</strong></p>
+                <ul>
+                    <li>Apply cement plaster over waterproofing</li>
+                    <li>Smooth trowel finish</li>
+                    <li>No rough areas (bacteria growth)</li>
+                    <li>Cure properly (keep damp 7 days)</li>
+                </ul>
+                
+                <p><strong>Step 5: Top Slab/Cover</strong></p>
+                <ul>
+                    <li>10cm reinforced concrete slab</li>
+                    <li>10mm rebar both directions @ 15cm</li>
+                    <li>60cm x 60cm access opening with cover</li>
+                    <li>Slope top for water runoff</li>
+                    <li>Vent pipe (1" minimum) screened</li>
+                    <li>Access cover lockable</li>
+                </ul>
+                
+                <p><strong>Piping Installation:</strong></p>
+                
+                <p><strong>Inlet:</strong></p>
+                <ul>
+                    <li>Through top or upper side</li>
+                    <li>1" or 3/4" pipe typical</li>
+                    <li>Ball valve outside tank</li>
+                    <li>Float valve inside (optional)</li>
+                </ul>
+                
+                <p><strong>Outlet:</strong></p>
+                <ul>
+                    <li>15-20cm above tank bottom</li>
+                    <li>Never at very bottom (sediment)</li>
+                    <li>Gate valve outside tank</li>
+                    <li>Screen at inlet inside tank</li>
+                </ul>
+                
+                <p><strong>Overflow:</strong></p>
+                <ul>
+                    <li>2" pipe near top of tank</li>
+                    <li>Screen to prevent insects</li>
+                    <li>Drain to proper location</li>
+                </ul>
+                
+                <p><strong>Drain/Cleanout:</strong></p>
+                <ul>
+                    <li>At lowest point of bottom</li>
+                    <li>1" valve for tank draining</li>
+                    <li>Essential for cleaning</li>
+                </ul>
+                
+                <p><strong>Water Tightness Test:</strong></p>
+                <ul>
+                    <li>Fill tank completely</li>
+                    <li>Mark water level</li>
+                    <li>Wait 24 hours</li>
+                    <li>Check for leaks and level drop</li>
+                    <li>Acceptable: less than 1cm drop (evaporation)</li>
+                    <li>Fix any leaks before use</li>
+                </ul>
+                
+                <p><strong>Elevated Tank Support:</strong></p>
+                <ul>
+                    <li>Four reinforced columns minimum</li>
+                    <li>25cm x 25cm minimum size</li>
+                    <li>Braced in both directions</li>
+                    <li>Deep, wide footings</li>
+                    <li>Must support water weight (1L = 1kg)</li>
+                    <li>2000L tank = 2000kg + tank weight</li>
+                    <li>Engineer required for elevated tanks</li>
+                </ul>
+                
+                <p><strong>Maintenance:</strong></p>
+                <ul>
+                    <li>Clean every 6 months</li>
+                    <li>Drain completely</li>
+                    <li>Scrub walls and bottom</li>
+                    <li>Rinse thoroughly before refilling</li>
+                    <li>Check for cracks or leaks</li>
+                    <li>Clean/replace screens</li>
+                </ul>
+                
+                <p><strong>Water Treatment:</strong></p>
+                <ul>
+                    <li>Chlorinate after construction</li>
+                    <li>1 teaspoon bleach per 200L water</li>
+                    <li>Let stand 24 hours</li>
+                    <li>Drain and rinse before use</li>
+                </ul>`
+            }
+        };
+
+        function showModal(key) {
+            const modal = document.getElementById('modal');
+            const modalBody = document.getElementById('modal-body');
+            const data = content[key];
+            
+            modalBody.innerHTML = `<h2>${data.title}</h2>${data.body}`;
+            modal.style.display = 'block';
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('modal');
+            if (!event || event.target === modal || event.target.className === 'close') {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
